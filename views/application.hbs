@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>KSS-2024 Application Form</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .header img {
+            max-width: 150px;
+            margin: 0 20px;
+        }
+        .header h5, .header h4 {
+            margin: 10px 0;
+        }
+        .profile-details, .address-details, .kss-details, .bank-details, .supporting-documents, .declaration {
+            margin-bottom: 20px;
+        }
+        .profile-details h3, .address-details h3, .kss-details h3, .bank-details h3, .supporting-documents h3, .declaration h3 {
+            margin-bottom: 10px;
+        }
+        .profile-details p, .address-details p, .kss-details p, .bank-details p, .supporting-documents p, .declaration p {
+            margin: 5px 0;
+        }
+        .field-label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+        }
+        .field-value {
+            display: inline-block;
+        }
+        .supporting-documents img {
+            max-width: 100%;
+        }
+        .supporting-documents iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            {{!-- <img src="./bssalogowhite.png" alt="BSSA Logo"> --}}
+            <img src="https://kssadmin.biharsports.org/images/bssalogowhite.png" alt="BSSA Logo">
+            
+            <img src="./ksslogo2024.png" alt="KSS Logo">
+            <h5>बिहार राज्य खेल सम्मान - 2024</h5>
+            {{!-- <img src="./Khelwibhaag.png" alt="Sports Department Logo"> --}}
+            <img src="../public/Khelwibhaag.png" alt="Sports Department Logo">
+           
+        </div>
+        <div>
+            <h4>BSSA Copy</h4>
+        </div>
+
+        <div class="profile-details">
+            <h3>Profile Details</h3>
+            <p><span class="field-label">Application No. / आवेदन संख्या:</span> <span class="field-value">{{playerProfileId.kssProfile.applicationNumber}}</span></p>
+
+            <p><span class="field-label">Application Status / आवेदन की स्थिति:</span> <span class="field-value"></span></p>
+            <p><span class="field-label">Amount:</span> <span class="field-value"></span></p>
+            <p><span class="field-label">Any Remarks :</span> <span class="field-value"></span></p>
+            <p><span class="field-label">Full Name / पूरा नाम:</span> <span class="field-value">{{playerProfileId.firstName}}</span></p>
+            <p><span class="field-label">Hindi Full Name:</span> <span class="field-value">{{playerProfileId.hindiFullName}}</span></p>
+            <p><span class="field-label">Date of Birth:</span> <span class="field-value">{{userData.0.dob}}</span></p>
+            <p><span class="field-label">Gender:</span> <span class="field-value">{{userData.0.gender}}</span></p>
+            <p><span class="field-label">Father's Name:</span> <span class="field-value">{{userData.0.fatherGuardianName}}</span></p>
+            <p><span class="field-label">Mother's Name:</span> <span class="field-value">{{userData.0.motherName}}</span></p>
+            <p><span class="field-label">Mobile No:</span> <span class="field-value">{{userData.0.mobileNo}}</span></p>
+            <p><span class="field-label">Email ID:</span> <span class="field-value">{{userData.0.email}}</span></p>
+            <p><span class="field-label">District:</span> <span class="field-value">{{userData.0.district}}</span></p>
+            <p><span class="field-label">Pincode:</span> <span class="field-value">{{userData.0.pincode}}</span></p>
+            <p><span class="field-label">Aadhaar No:</span> <span class="field-value">{{userData.0.aadhaarNo}}</span></p>
+        </div>
+        <div class="address-details">
+            <h3>Present Address</h3>
+            <p><span class="field-label">At:</span> <span class="field-value">{{userData.0.presentAddress.at}}</span></p>
+            <p><span class="field-label">PO:</span> <span class="field-value">{{userData.0.presentAddress.po}}</span></p>
+            <p><span class="field-label">PS:</span> <span class="field-value">{{userData.0.presentAddress.ps}}</span></p>
+            <p><span class="field-label">District:</span> <span class="field-value">{{userData.0.presentAddress.district}}</span></p>
+            <p><span class="field-label">Pincode:</span> <span class="field-value">{{userData.0.presentAddress.pincode}}</span></p>
+        </div>
+        <div class="kss-details">
+            <h3>KSS Details</h3>
+            {{#each kssData.0.playersDetailsOfKssSchema}}
+            <p><span class="field-label">Sports Discipline:</span> <span class="field-value">{{sportsDiscipline}}</span></p>
+            <p><span class="field-label">Event Category:</span> <span class="field-value">{{eventCategory}}</span></p>
+            <p><span class="field-label">Event Name:</span> <span class="field-value">{{eventName}}</span></p>
+            <p><span class="field-label">Age Category:</span> <span class="field-value">{{ageCategory}}</span></p>
+            <p><span class="field-label">Level of Participation:</span> <span class="field-value">{{participationLevel}}</span></p>
+            <p><span class="field-label">Highest Participation:</span> <span class="field-value">{{highestParticipation}}</span></p>
+            <div class="field-label">Supporting Documents:</div>
+            <iframe src="https://kss.biharsports.org/{{FileNameOfKss}}" type="application/pdf"></iframe>
+             <div style="border:2px solid red">
+                <iframe src="https://kssapi.biharsports.org/pdfs/entries[0][certificateFile]-1721020816937-769138064.pdf" type="application/pdf"></iframe>
+            </div>
+
+<div style="border:2px solid black">
+    <object data="https://kssapi.biharsports.org/pdfs/entries[0][certificateFile]-1721020816937-769138064.pdf" type="application/pdf" width="100%" height="500">
+        <p>Your browser does not support PDFs. <a href="https://kssapi.biharsports.org/pdfs/entries[0][certificateFile]-1721020816937-769138064.pdf">Download the PDF</a>.</p>
+    </object>
+</div>
+
+
+            <div style="border:2px solid green">
+    <embed src="https://kssapi.biharsports.org/pdfs/entries[0][certificateFile]-1721020816937-769138064.pdf" type="application/pdf" width="100%" height="500">
+</div>
+
+            
+            {{/each}}
+        </div>
+        <div class="bank-details">
+            <h3>Bank Details</h3>
+            <p><span class="field-label">Bank Account Holder Name:</span> <span class="field-value">{{kssData.0.bankName}}</span></p>
+            <p><span class="field-label">Account Number:</span> <span class="field-value">{{kssData.0.accountNumber}}</span></p>
+            <p><span class="field-label">IFSC Code:</span> <span class="field-value">{{kssData.0.ifsc}}</span></p>
+        </div>
+        <div class="supporting-documents">
+            <h3>Supporting Document</h3>
+            <img src="https://kss.biharsports.org/{{userData.0.photoFile}}" alt="Supporting Document">
+        </div>
+        <div class="declaration">
+            <h3>Declaration</h3>
+            <p>“मैने द्वारा प्रतिपादित तथ्यों में से कुछ भी मेरी जानकारी में सही है।मेरी जानकारी में विषय बन सकता है। मैं यह भी घोषित करता हूं कि। मैंने अपने आवेदन में किए गए सभी विषयों की जानकारी विषय।वह है।मेरी समझ में बिहार राज्य खेल प्राधिकरण के अधीन खेल गतिविधियों में भाग लेने के लिए पात्र होने के लिए कोई भी। प्रमाणपत्र असत्य है।तथा मुझे इस वर्ष में पूर्व में कोई भी प्रमाणपत्र क्रीड़ा संघ के माध्यम से नहीं। केवल भागीदारी स्तर को ही सत्यापित प्रमाणपत्र की संगत भूमिका निभाएगा।मेरे इस आवेदन को खारिज किया जा सकता है।यदि मेरे आवेदन में कोई जानकारी असत्य पाई जाती है।बिहार राज्य खेल प्राधिकरण यह भी घोषणा करता हूं कि मेरे द्वारा दी गई जानकारी प्रमाणपत्र के साथ प्रमाणित है।”</p>
+            <p><span class="field-label">Scrutinizer's Name:</span> <span class="field-value">{{scrutinizerName}}</span></p>
+            <p><span class="field-label">Designation:</span> <span class="field-value">{{designation}}</span></p>
+            <p><span class="field-label">Organization:</span> <span class="field-value">{{organization}}</span></p>
+            <p><span class="field-label">Sign:</span> <span class="field-value">{{sign}}</span></p>
+            <p><span class="field-label">Date:</span> <span class="field-value">{{date}}</span></p>
+        </div>
+        <div class="footer">
+            <p>© 2024 All Rights Reserved</p>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

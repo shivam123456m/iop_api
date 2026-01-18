@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+/KEYS
+KEYS
+CASHFREE_KEYS
+/CASHFREE_KEYS
+uploads
+/uploads
+
+# privacy
+.env
+
+# private key
+/*.pem
+/*.txt
+/*.key
+/*.crt
